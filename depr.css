@@ -1,0 +1,127 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    position: relative;
+}
+
+.background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('theme.jpg'); /* Укажите путь к вашему изображению */
+    background-color: #cccccc; /* Цвет фона, который будет отображаться, если изображение не загрузится */
+    background-repeat: no-repeat; /* Запрещает повторение изображения */
+    background-position: center; /* Центрирует изображение */
+    background-size: cover;
+    filter: blur(5px); /* Добавляем размытие */
+    z-index: -1; /* Помещаем фон позади контента */
+}
+
+.freq-waves {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -2; /* Behind background */
+    filter: blur(1px); /* Slight blur */
+}
+
+.freq-waves.active {
+    opacity: 1;
+}
+
+.wave-bar {
+    width: 4px;
+    height: 0;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 2px;
+    transition: height 0.1s ease;
+}
+
+.main {
+    position: relative;
+    z-index: 1; /* Контент поверх фона */
+    /* Add any styles for the main container if needed */
+}
+
+.up {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.story {
+    position: absolute;
+    left: 20px;
+    top: 80px;
+    max-width: 300px;
+    color: white;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.9), 6px 6px 12px rgba(0,0,0,0.7), 9px 9px 18px rgba(0,0,0,0.5);
+    font-size: 1.2em;
+    line-height: 1.5;
+    background: rgba(0,0,0,0.8);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.8), 0 0 30px rgba(0,0,0,0.6), 0 0 45px rgba(0,0,0,0.4);
+}
+
+.music-icon {
+    position: absolute;
+    left: 35px;
+    top: 650px; /* Positioned a bit lower below the story text */
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1); /* Semi-transparent white background for glass effect */
+    backdrop-filter: blur(20px); /* Strong blur for glassmorphism */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle white border */
+    border-radius: 10px; /* Rounded corners */
+    padding: 10px; /* Padding around the icon */
+    transition: all 0.3s ease; /* Smooth transition for hover */
+    opacity: 1; /* Visible by default */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.music-icon svg {
+    opacity: 1; /* Visible by default */
+    transition: opacity 0.3s ease;
+    width: 24px;
+    height: 24px;
+}
+
+.music-icon:hover {
+    background: rgba(255, 255, 255, 0.2); /* More opaque on hover */
+    backdrop-filter: blur(25px); /* Increased blur on hover */
+    border-color: rgba(255, 255, 255, 0.5); /* Brighter border on hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
+}
+
+
+
+
+
+.up h1 {
+    --fill: 0%;
+    background: linear-gradient(to bottom, red var(--fill), white 0%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: --fill 5s ease;
+    font-size: 2em; /* Adjust size if needed */
+    margin: 0;
+    user-select: none;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7); /* Add shadow for better visibility */
+}
+
+.up h1:hover {
+    --fill: 100%;
+}

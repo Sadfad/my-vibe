@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="depr.css">
+</head>
+
+<body>
+    <div class="background">
+        <div class="freq-waves">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+        </div>
+    </div>
+    <div class="main">
+        <div class="up"><h1> Это возвращение моего кодинга</h1></div>
+        <div class="story">
+            <p>Почему я начал снова? Потому что в кодинге я чувствую расслабление, я бы хотел просто потратить время и получить то самое наслаждение, потому что сейчас очень тяжелая ситуация. Я потерял свой пусть снова и мне реально тяжело, я мог всё: Срать 5 человек в конфе, выигрывать в споре, получать реальные эмоции.А сейчас, я моральный овощ, как будто однажды я сделал Харакари и теперь я дух, который видит свой прайм, но уже со стороны, а это главная боль, я прожил слишком много за короткое время и сейчас мне очень плохо. Я хочу помощи, спасите меня от боли пожалуйста.. </p>
+
+        </div>
+        <div class="music-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 5v14l11-7z" fill="white"/>
+            </svg>
+        </div>
+        <audio id="background-music" loop>
+            <source src="Mikeeysmind Ethereal.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+    <script>
+        const musicIcon = document.querySelector('.music-icon');
+        const audio = document.getElementById('background-music');
+        const freqWaves = document.querySelector('.freq-waves');
+
+        let animationId;
+        let isPlaying = false;
+
+        function animateWaves() {
+            const bars = document.querySelectorAll('.wave-bar');
+            bars.forEach((bar, index) => {
+                const height = Math.random() * 180 + 20;
+                bar.style.height = height + 'px';
+            });
+            if (isPlaying) {
+                animationId = requestAnimationFrame(animateWaves);
+            }
+        }
+
+        musicIcon.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play();
+                isPlaying = true;
+                freqWaves.classList.add('active');
+                animateWaves();
+            } else {
+                audio.pause();
+                isPlaying = false;
+                freqWaves.classList.remove('active');
+                cancelAnimationFrame(animationId);
+                // Reset bars
+                const bars = document.querySelectorAll('.wave-bar');
+                bars.forEach(bar => {
+                    bar.style.height = '0';
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
